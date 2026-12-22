@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Stylish Portal </title>
+    <title>Stylish Portal — Login</title>
+    <meta name="description" content="A stylish animated login and registration UI built with HTML and CSS.">
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🔐</text></svg>">
     <link rel="stylesheet" href="codebyarul.css">
     <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 </head>
@@ -15,7 +17,7 @@
             <h2>LOGIN</h2>
            <p style="font-size: 7px;">arulbabu</p>
             
-            <form>
+            <form id="login-form">
                 <div class="input-group">
                     <input type="text" id="username" required class="input-field">
                     <label for="username">Username</label>
@@ -37,7 +39,7 @@
                 </div>
                 
                 <button type="submit" class="login-btn">
-                   <a href="https://codebyarul.xyz" class="lll">LOGIN</a> 
+                    <span>LOGIN</span>
                     <div class="btn-glow"></div>
                 </button>
                 
@@ -51,7 +53,7 @@
     <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script>
         document.addEventListener('DOMContentLoaded', function() {
-            particlesJS('particles-js', {
+            if (window.particlesJS) particlesJS('particles-js', {
                 "particles": {
                     "number": {
                         "value": 100,
@@ -156,6 +158,11 @@
                 },
                 "retina_detect": true
             });
+        });
+        // Demo UI only — no backend authentication is wired up yet.
+        document.getElementById('login-form').addEventListener('submit', function (e) {
+            e.preventDefault();
+            alert('Demo login UI — connect a backend to enable real sign-in.');
         });
     </script>
 </body>
